@@ -1,0 +1,36 @@
+{
+  "name": "korea-estate-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Electron desktop app for monitoring Korean regional real estate transaction prices.",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:renderer\" \"npm:dev:electron\"",
+    "dev:renderer": "vite",
+    "dev:electron": "wait-on tcp:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .",
+    "start": "electron .",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "playwright:install": "playwright install chromium"
+  },
+  "dependencies": {
+    "csv-parse": "^5.5.6",
+    "dayjs": "^1.11.13",
+    "electron": "^30.5.1",
+    "iconv-lite": "^0.6.3",
+    "playwright": "^1.49.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11",
+    "wait-on": "^8.0.1"
+  }
+}
